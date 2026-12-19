@@ -1607,6 +1607,7 @@ document.querySelectorAll(".header_menu-item a").forEach((link) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     renderFloors();
     const buttons = document.querySelectorAll(".floor-btn");
     const floorBlocks = document.querySelectorAll(".floor");
@@ -1627,6 +1628,25 @@ document.addEventListener("DOMContentLoaded", () => {
     showFloor(3);
     initMobileInteractive();
 });
+
+function initThemeToggle() {
+    const root = document.documentElement;
+    const button = document.querySelector(".theme-toggle");
+    if (!button) return;
+    const updateButton = () => {
+        const isDark = root.dataset.theme === "dark";
+        button.setAttribute("aria-pressed", String(isDark));
+        button.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
+        button.textContent = isDark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+    };
+    updateButton();
+    button.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        updateButton();
+        try { localStorage.setItem("naw949-theme", nextTheme); } catch { /* Theme still works for this page. */ }
+    });
+}
 
 function initRoomSearch({ showFloor, floors: floorData }) {
     const form = document.querySelector(".room-search");
