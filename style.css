@@ -281,6 +281,7 @@ html[data-theme="dark"] {
   --color-footer-bg: #10161d;
   --color-footer-text: #c2ccd8;
   --color-floor-idle: #465f7d;
+  --color-map-icon-tint: #d5e8ff;
   --map-icon-filter: brightness(0) saturate(100%) invert(91%) sepia(17%) saturate(521%) hue-rotate(181deg) brightness(101%) contrast(101%);
   --color-room: #293b50;
   --color-corridor: #202a35;
@@ -1106,4 +1107,4 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 
 @media (max-width: 666px) { .theme-toggle { order: 2; margin-left: auto; margin-right: 0; } .burger-menu { order: 3; } }
 html[data-theme="dark"] .floor-btn:not(.active) { color: #f3f6fb; background-color: var(--color-floor-idle); }
-html[data-theme="dark"] .floor-btn.active { color: #17212b; background-color: #f0b429; }
+html[data-theme="dark"] .floor-btn.active { color: #17212b; background-color: var(--color-map-icon-tint); }
