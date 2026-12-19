@@ -1094,7 +1094,7 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 .burger-menu span { background-color: var(--color-text); }
 .header-end { border: 0; border-top: 1px solid var(--color-border); }
 .floor-btn { border: 0; }
-.map-object img { filter: var(--map-icon-filter, none); }
+.map-object img { filter: var(--map-icon-filter, none); transform: scale(1.25); }
 .footer_text { color: var(--color-footer-text); }
 .footer_links-title h3 { color: var(--color-text-on-dark); }
 @media (max-width: 666px) { .theme-toggle { margin-left: auto; } }
