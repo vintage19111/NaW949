@@ -1067,7 +1067,7 @@ footer {
 
 /* Theme-aware surfaces and controls */
 body { background: var(--color-page-bg); color: var(--color-text); transition: background-color var(--transition-theme), color var(--transition-theme); }
-header { background-color: var(--color-header-bg); }
+header { background-color: transparent; }
 footer { color: var(--color-text-on-dark); }
 a { color: inherit; }
 button, input, .contact_card, .write-me, .room-search__control, .search-results, .search-result, .floor-btn, .floor-buttons, .map-object, .header_menu-nav, header, footer, .header-end { transition: color var(--transition-theme), background-color var(--transition-theme), border-color var(--transition-theme), box-shadow var(--transition-theme); }
