@@ -483,7 +483,7 @@ footer {
   color: rgb(52, 85, 182);
   text-align: center;
 }
-.room, .service-room, .toilet, .recreation-zone {
+.room, .service-room, .exit, .toilet, .recreation-zone {
   background-color: #dbeaff;
   outline: 1px solid rgb(52, 85, 182);
 }
