@@ -1091,7 +1091,7 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 .main_contact-card { border: 1px solid var(--color-border); }
 .write-me { color: var(--color-text); background-color: var(--color-selection); border: 1px solid var(--color-border); }
 .burger-menu span { background-color: var(--color-text); }
-.header-end { border: 0; border-top: 1px solid var(--color-accent); }
+.header-end { border: 0; border-top: 1px solid var(--color-border); }
 .floor-btn { border: 0; }
 .footer_text { color: var(--color-footer-text); }
 .footer_links-title h3 { color: var(--color-text-on-dark); }
@@ -1099,5 +1099,5 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 @media (prefers-reduced-motion: reduce) { body, button, input, .contact_card, .write-me, .room-search__control, .search-results, .search-result, .floor-btn, .floor-buttons, .map-object, .header_menu-nav, header, footer, .header-end { transition: none; } }
 
 @media (max-width: 666px) { .theme-toggle { order: 2; margin-left: auto; margin-right: 0; } .burger-menu { order: 3; } }
-@media (max-width: 666px) { .header-end { display: none; } }
 html[data-theme="dark"] .floor-btn:not(.active) { color: #f3f6fb; background-color: var(--color-floor-idle); }
+html[data-theme="dark"] .floor-btn.active { color: #17212b; background-color: #f0b429; }
