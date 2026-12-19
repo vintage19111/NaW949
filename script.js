@@ -1637,7 +1637,6 @@ function initThemeToggle() {
         const isDark = root.dataset.theme === "dark";
         button.setAttribute("aria-pressed", String(isDark));
         button.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
-        button.textContent = isDark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
     };
     updateButton();
     button.addEventListener("click", () => {

@@ -241,6 +241,7 @@ svg * {
   --color-status: #243647;
   --color-header-bg: #fafafa;
   --color-footer-bg: #243647;
+  --color-footer-text: #b3afaf;
   --color-room: #dbeaff;
   --color-corridor: #fafafa;
   --color-search-bg: #fafafa;
@@ -278,6 +279,7 @@ html[data-theme="dark"] {
   --color-status: #d5e0ed;
   --color-header-bg: #202a35;
   --color-footer-bg: #10161d;
+  --color-footer-text: #c2ccd8;
   --color-room: #293b50;
   --color-corridor: #202a35;
   --color-search-bg: #202a35;
@@ -601,7 +603,7 @@ main {
 /* стилизация footer*/
 
 footer {
-  background-color: var(--color-dark-blue);
+  background-color: var(--color-footer-bg);
 }
 
 .footer_content {
@@ -1063,7 +1065,9 @@ footer { color: var(--color-text-on-dark); }
 a { color: inherit; }
 button, input, .contact_card, .write-me, .room-search__control, .search-results, .search-result, .floor-btn, .floor-buttons, .map-object, .header_menu-nav, header, footer, .header-end { transition: color var(--transition-theme), background-color var(--transition-theme), border-color var(--transition-theme), box-shadow var(--transition-theme); }
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
-.theme-toggle { flex: 0 0 auto; min-height: 40px; padding: 8px 12px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-weight: 700; }
+.theme-toggle { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); font-size: 0; line-height: 1; }
+.theme-toggle::before { content: "☾"; font-family: Arial, sans-serif; font-size: 25px; }
+html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px; }
 .theme-toggle:hover { background: var(--color-selection); }
 .room-search__control, .search-results { background-color: var(--color-search-bg); border-color: var(--color-map-border); }
 .search-input { color: var(--color-text); }
@@ -1082,7 +1086,7 @@ button, input, .contact_card, .write-me, .room-search__control, .search-results,
 .burger-menu span { background-color: var(--color-text); }
 .header-end { border: 0; border-top: 1px solid var(--color-accent); }
 .floor-btn { border: 0; }
-.footer_text { color: var(--color-text-muted); }
+.footer_text { color: var(--color-footer-text); }
 .footer_links-title h3 { color: var(--color-text-on-dark); }
-@media (max-width: 666px) { .header-content { flex-wrap: wrap; } .theme-toggle { order: 2; margin-left: auto; } }
+@media (max-width: 666px) { .theme-toggle { margin-left: 4px; } }
 @media (prefers-reduced-motion: reduce) { body, button, input, .contact_card, .write-me, .room-search__control, .search-results, .search-result, .floor-btn, .floor-buttons, .map-object, .header_menu-nav, header, footer, .header-end { transition: none; } }
