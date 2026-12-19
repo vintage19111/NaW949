@@ -226,7 +226,7 @@ svg * {
 /** объявление глобальных переменных**/
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --color-page-bg: #fafafa;
   --color-surface: #fafafa;
   --color-text: #121a21;
