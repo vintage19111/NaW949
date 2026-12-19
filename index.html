@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://naw949.ru/static/image/logo1.png" />
 
 
-    <link rel="stylesheet" type="text/css" href="style.css?v=floor-map-data-v3" />
+    <link rel="stylesheet" type="text/css" href="style.css?v=room-search-v1" />
     <link type="image/x-icon" href="static/image/logo1.png" rel="shortcut icon">
     <link type="Image/x-icon" href="static/image/logo1.png" rel="icon">
     <title>NaW949</title>
@@ -60,20 +60,18 @@
           </div>
         </div>
         <h1 class="floor-title">Третий этаж</h1>
+
+        <form class="room-search" role="search" aria-label="Поиск кабинетов и объектов" autocomplete="off">
+          <label class="visually-hidden" for="cabinet-search">Номер кабинета или название объекта</label>
+          <div class="room-search__control">
+            <input id="cabinet-search" class="search-input" type="text" placeholder="Номер кабинета или название" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-activedescendant="" aria-describedby="search-status" />
+            <button class="search-clear" type="button" aria-label="Очистить поиск" hidden>Очистить</button>
+          </div>
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
+          <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+        </form>
         
         <div id="floor-maps" aria-live="polite"></div>
-
-        <!--
-        <div class="search-menu">
-          <input 
-            type="text" 
-            id="cabinet-search" 
-            class="search-input" 
-            placeholder="Поиск кабинета..."
-          />
-          <ul id="search-results" class="search-results"></ul>
-        </div>
-       -->
       </div>
     </main>
 
@@ -109,6 +107,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=floor-map-data-v2"></script>
+    <script src="script.js?v=room-search-v1"></script>
   </body>
 </html>

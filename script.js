@@ -239,7 +239,7 @@ const floors = [
       },
       {
         "type": "service-room",
-        "label": "Cтоловая",
+        "label": "Столовая",
         "area": "eat-room",
         "icon": null,
         "classes": [
@@ -1538,8 +1538,16 @@ function createMapObject(object, floorNumber) {
     if (["room", "service-room", "exit", "toilet", "recreation-zone"].includes(object.type)) element.classList.add("cabinet");
     object.classes.forEach((className) => element.classList.add(className));
     element.style.gridArea = object.area;
+    element.dataset.mapArea = object.area;
     element.dataset.floor = String(floorNumber);
     element.dataset.objectType = object.type;
+    const objectName = object.label || ({
+        exit: "Выход на лестницу",
+        toilet: object.icon?.alt === "woman toilet" ? "Женский туалет" : "Мужской туалет",
+        "recreation-zone": object.icon?.alt === "sofa" ? "Зона отдыха" : object.icon?.alt === "microphone" ? "Актовый зал" : "Спортзал",
+        "service-room": object.icon?.src?.endsWith("med.png") ? "Медпункт" : "Служебное помещение"
+    }[object.type] || "Объект");
+    element.dataset.roomName = objectName;
     if (object.type === "room" && /^\d+$/.test(object.label)) {
         element.dataset.roomNumber = object.label;
     }
@@ -1547,7 +1555,7 @@ function createMapObject(object, floorNumber) {
     if (object.icon) {
         const image = document.createElement("img");
         image.src = object.icon.src;
-        image.alt = object.icon.alt;
+        image.alt = object.type === "exit" ? "Выход на лестницу" : object.icon.alt;
         element.append(image);
     }
     if (object.label) {
@@ -1613,10 +1621,242 @@ document.addEventListener("DOMContentLoaded", () => {
         buttons.forEach((button) => button.classList.toggle("active", button.dataset.floor === String(number)));
     }
 
+    initRoomSearch({ showFloor, floors });
+
     buttons.forEach((button) => button.addEventListener("click", () => showFloor(button.dataset.floor)));
     showFloor(3);
     initMobileInteractive();
 });
+
+function initRoomSearch({ showFloor, floors: floorData }) {
+    const form = document.querySelector(".room-search");
+    const input = document.querySelector("#cabinet-search");
+    const results = document.querySelector("#search-results");
+    const clearButton = document.querySelector(".search-clear");
+    const status = document.querySelector("#search-status");
+    const mapRoot = document.querySelector("#floor-maps");
+    if (!form || !input || !results || !clearButton || !status || !mapRoot) {
+        console.warn("Поиск кабинетов отключён: не найдена поисковая панель или карта.");
+        return;
+    }
+
+    const indexedTypes = new Set(["room", "service-room", "toilet", "recreation-zone", "exit"]);
+    const limit = 10;
+    let activeIndex = -1;
+    let indexedObjects = [];
+    let highlightedObject = null;
+    let lastSelectedKey = "";
+
+    function normalize(value) {
+        return value.toLocaleLowerCase("ru").trim().replace(/\s+/g, " ");
+    }
+
+    function matchesQuery(item, query) {
+        const aliases = item.type === "exit" ? " лестница" : "";
+        return normalize(`${item.roomNumber} ${item.name}${aliases}`).includes(query);
+    }
+
+    function buildIndex() {
+        indexedObjects = [];
+        floorData.forEach((floor) => {
+            const floorElement = mapRoot.querySelector(`[data-floor-block="${floor.number}"]`);
+            if (!floorElement) {
+                console.warn(`Поиск: не найдена карта ${floor.title}.`);
+                return;
+            }
+            floor.objects.forEach((object) => {
+                if (!indexedTypes.has(object.type)) return;
+                const element = floorElement.querySelector(`[data-map-area="${object.area}"]`);
+                if (!element) {
+                    console.warn(`Поиск: объект «${object.label || object.area}» не создан на карте.`);
+                    return;
+                }
+                const roomNumber = object.type === "room" && /^\d+$/.test(object.label || "") ? object.label : "";
+                const name = element.dataset.roomName || object.label || "Объект";
+                indexedObjects.push({ floor: floor.number, floorTitle: floor.title, type: object.type, roomNumber, name, element, key: `${floor.number}:${object.area}` });
+            });
+        });
+    }
+
+    function clearHighlight() {
+        if (highlightedObject) highlightedObject.classList.remove("search-highlight");
+        highlightedObject = null;
+    }
+
+    function closeResults() {
+        results.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        input.setAttribute("aria-activedescendant", "");
+        activeIndex = -1;
+    }
+
+    function updateActiveOption() {
+        const options = results.querySelectorAll('[role="option"]');
+        options.forEach((option, index) => {
+            option.setAttribute("aria-selected", String(index === activeIndex));
+            if (index === activeIndex) {
+                input.setAttribute("aria-activedescendant", option.id);
+                option.scrollIntoView({ block: "nearest" });
+            }
+        });
+    }
+
+    function selectResult(item) {
+        if (!item || !item.element?.isConnected) {
+            status.textContent = "Не удалось открыть объект на карте.";
+            console.warn("Поиск: выбранный объект отсутствует на карте.");
+            return;
+        }
+        const floorElement = mapRoot.querySelector(`[data-floor-block="${item.floor}"]`);
+        if (!floorElement) {
+            status.textContent = "Не удалось найти этаж объекта.";
+            console.warn(`Поиск: этаж ${item.floor} отсутствует.`);
+            return;
+        }
+        if (lastSelectedKey === item.key && input.value.trim()) {
+            clearSearch();
+            return;
+        }
+
+        clearHighlight();
+        showFloor(item.floor);
+        closeResults();
+        lastSelectedKey = item.key;
+        requestAnimationFrame(() => {
+            const container = mapRoot.querySelector(`[data-floor-block="${item.floor}"]`);
+            if (!container || !item.element.isConnected) return;
+            const rect = item.element.getBoundingClientRect();
+            if (!rect.width || !rect.height) {
+                status.textContent = "Не удалось определить положение объекта на карте.";
+                console.warn("Поиск: у объекта отсутствуют координаты.");
+                return;
+            }
+            centerMapOnObject(container, item.element);
+            item.element.classList.remove("search-highlight");
+            void item.element.offsetWidth;
+            item.element.classList.add("search-highlight");
+            highlightedObject = item.element;
+            status.textContent = `${item.name}, ${item.floorTitle}`;
+        });
+    }
+
+    function renderResults() {
+        clearHighlight();
+        const query = normalize(input.value);
+        clearButton.hidden = !input.value;
+        results.replaceChildren();
+        activeIndex = -1;
+        if (!query) {
+            closeResults();
+            status.textContent = "";
+            return;
+        }
+        const matches = indexedObjects.filter((item) => matchesQuery(item, query)).slice(0, limit);
+        if (!matches.length) {
+            closeResults();
+            status.textContent = "Ничего не найдено.";
+            return;
+        }
+        matches.forEach((item, index) => {
+            const option = document.createElement("li");
+            option.id = `search-option-${index}`;
+            option.className = "search-result";
+            option.setAttribute("role", "option");
+            option.setAttribute("aria-selected", "false");
+            const label = document.createElement("span");
+            label.className = "search-result__name";
+            label.textContent = item.roomNumber ? `Кабинет ${item.roomNumber}` : item.name;
+            const floorLabel = document.createElement("span");
+            floorLabel.className = "search-result__floor";
+            floorLabel.textContent = item.floorTitle;
+            option.append(label, floorLabel);
+            option.addEventListener("mousedown", (event) => event.preventDefault());
+            option.addEventListener("click", () => selectResult(item));
+            results.append(option);
+        });
+        results.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        status.textContent = matches.length === limit ? `Показаны первые ${limit} результатов.` : `${matches.length} результатов.`;
+    }
+
+    function clearSearch() {
+        input.value = "";
+        clearButton.hidden = true;
+        clearHighlight();
+        lastSelectedKey = "";
+        results.replaceChildren();
+        closeResults();
+        status.textContent = "Поиск очищен.";
+        input.focus();
+    }
+
+    input.addEventListener("input", renderResults);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    input.addEventListener("keydown", (event) => {
+        const options = results.querySelectorAll('[role="option"]');
+        if (event.key === "ArrowDown" && options.length) {
+            event.preventDefault();
+            activeIndex = (activeIndex + 1) % options.length;
+            updateActiveOption();
+        } else if (event.key === "ArrowUp" && options.length) {
+            event.preventDefault();
+            activeIndex = activeIndex <= 0 ? options.length - 1 : activeIndex - 1;
+            updateActiveOption();
+        } else if (event.key === "Enter" && !results.hidden) {
+            const selected = indexedObjects.filter((item) => matchesQuery(item, normalize(input.value))).slice(0, limit)[activeIndex < 0 ? 0 : activeIndex];
+            if (selected) {
+                event.preventDefault();
+                selectResult(selected);
+            }
+        } else if (event.key === "Escape" && !results.hidden) {
+            event.preventDefault();
+            closeResults();
+        }
+    });
+    clearButton.addEventListener("click", clearSearch);
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".room-search")) closeResults();
+    });
+    buildIndex();
+}
+
+function centerMapOnObject(container, target) {
+    const content = container.querySelector(".floor-content");
+    if (!content) return;
+    if (window.matchMedia("(max-width: 750px)").matches) {
+        let mapRect = container.getBoundingClientRect();
+        if (mapRect.bottom <= 0 || mapRect.top >= window.innerHeight) {
+            container.scrollIntoView({ block: "nearest" });
+            mapRect = container.getBoundingClientRect();
+        }
+        const targetRect = target.getBoundingClientRect();
+        const visibleTop = Math.max(0, mapRect.top);
+        const visibleBottom = Math.min(window.innerHeight, mapRect.bottom);
+        const visibleCenterY = visibleBottom > visibleTop
+            ? (visibleTop + visibleBottom) / 2
+            : window.innerHeight / 2;
+        const dx = mapRect.left + mapRect.width / 2 - (targetRect.left + targetRect.width / 2);
+        const dy = visibleCenterY - (targetRect.top + targetRect.height / 2);
+        const transform = container._mapTransformState;
+        if (transform) {
+            const state = transform.state;
+            state.startX += dx;
+            state.startY += dy;
+            transform.setTransform();
+        }
+    } else {
+        const hasScrollableMap = container.scrollWidth > container.clientWidth || container.scrollHeight > container.clientHeight;
+        if (hasScrollableMap) {
+            const mapRect = container.getBoundingClientRect();
+            const targetRect = target.getBoundingClientRect();
+            const dx = mapRect.left + mapRect.width / 2 - (targetRect.left + targetRect.width / 2);
+            const dy = mapRect.top + mapRect.height / 2 - (targetRect.top + targetRect.height / 2);
+            container.scrollBy({ left: -dx, top: -dy, behavior: "smooth" });
+        } else {
+            target.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+        }
+    }
+}
 
 function initMobileInteractive() {
     const containers = document.querySelectorAll('.floor');
@@ -1640,6 +1880,7 @@ function initMobileInteractive() {
         const setTransform = () => {
             content.style.transform = `translate(${state.startX}px, ${state.startY}px) scale(${state.scale})`;
         };
+        container._mapTransformState = { state, setTransform };
 
 
         container.addEventListener('touchstart', (e) => {
