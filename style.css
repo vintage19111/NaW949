@@ -1094,7 +1094,11 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 .burger-menu span { background-color: var(--color-text); }
 .header-end { border: 0; border-top: 1px solid var(--color-border); }
 .floor-btn { border: 0; }
-.map-object img { filter: var(--map-icon-filter, none); transform: scale(1.25); }
+.map-object img { filter: var(--map-icon-filter, none); max-width: 80%; max-height: 80%; object-fit: contain; }
+/* Keep pictograms inside their map cells, including after mobile sizing rules. */
+.exit img, .toilet img { width: clamp(24px, 4vw, 36px); height: clamp(24px, 4vw, 36px); }
+.recreation-zone img { width: clamp(30px, 5vw, 44px); height: clamp(30px, 5vw, 44px); }
+.medical-room img, .dining-room img { width: clamp(26px, 4vw, 36px); height: clamp(26px, 4vw, 36px); }
 .footer_text { color: var(--color-footer-text); }
 .footer_links-title h3 { color: var(--color-text-on-dark); }
 @media (max-width: 666px) { .theme-toggle { margin-left: auto; } }
