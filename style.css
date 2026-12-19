@@ -1107,8 +1107,10 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 
 @media (max-width: 666px) { .theme-toggle { order: 2; margin-left: auto; margin-right: 0; } .burger-menu { order: 3; } }
 @media (min-width: 667px) {
-  .theme-toggle { order: 2; margin-left: auto; }
-  .header_menu-nav { order: 3; }
+  .header-content { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 20px; }
+  .header_menu-start { grid-column: 1; }
+  .theme-toggle { grid-column: 2; margin: 0; }
+  .header_menu-nav { grid-column: 3; }
 }
 html[data-theme="dark"] .floor-btn:not(.active) { color: #f3f6fb; background-color: var(--color-floor-idle); }
 html[data-theme="dark"] .floor-btn.active { color: #17212b; background-color: var(--color-map-icon-tint); }
