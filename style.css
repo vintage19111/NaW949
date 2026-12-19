@@ -474,143 +474,35 @@ footer {
 }
 
 
-/*1, 2, 3 этаж*/
-
-.hos{
-  padding: 4px;
-}
-
-
-
-.horizontally_cabinet {
-  height: clamp(2rem, 6vw, 3rem);
-}
-
-.cabinet {
+/* Общие стили объектов и неизменённые сетки трёх этажей. */
+.map-object { box-sizing: border-box; }
+.room, .service-room, .exit, .toilet, .recreation-zone {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: rgb(52, 85, 182);
+  text-align: center;
+}
+.room, .service-room, .toilet, .recreation-zone {
   background-color: #dbeaff;
   outline: 1px solid rgb(52, 85, 182);
-  color: rgb(52, 85, 182);
-  font-size: clamp(12px, 2.5vw, 18px);
 }
-
-.Third_Floor-Container {
-  display: flex;
-  justify-content: center;
-  font-weight: 400;
-}
-
-.Third_Floor-Content {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  grid-template-rows: repeat(11, 1fr);
-  max-width: 800px;
-  grid-template-areas:
-    ". exit3-1 cab-302 cab-302 cab-302 cab-303 cab-303 cab-staff cab-304 exit3-2"
-    ". corridor31 corridor32 corridor33 corridor34 corridor35 corridor36 corridor37 corridor38 corridor39"
-    ". corridor395 wc-w-top3 cab-301 cab-300 cab-305 cab-305 cab-305 wc-m-top3 cab-318"
-    "cab-316 corridor310 . . . . . . . cab-318"
-    "cab-315 corridor311 . . . . . . . cab-320"
-    "cab-314 corridor312 . . . . . . . cab-320"
-    "cab-313 corridor313 . . . . . . . cab-319"
-    "cab-312 corridor314 . . . . . . . cab-319"
-    ". corridor315 wc-w-bot3 cab-310 cab-317 cab-323 cab-311 cab-322 wc-m-bot3 cab-319"
-    ". corridor316 corridor317 corridor318 corridor319 corridor320 corridor321 corridor322 corridor323 corridor324"
-    ". exit3-3 cab-309 cab-308 cab-308 cab-307 cab-307 cab-306 cab-306 exit3-4";
-}
-
-.corridor_right-border {
-  border-right: 1px solid rgb(52, 85, 182);
-}
-
-.corridor_left-border {
-  border-left: 1px solid rgb(52, 85, 182);
-}
-
-.exit img {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
-.wc img {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
-
-
-
-
-.Second_Floor-Container {
-  display: flex;
-  justify-content: center;
-}
-
-.Second_Floor-Content {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(11, 1fr);
-  max-width: 800px;
-  grid-template-areas:
-  ". exit2-1 cab-202 cab-202 cab-202 cab-203 cab-203 cab-203 cab-staff cab-204 exit2-2 ."
-  ". corridor21 corridor22 corridor23 corridor24 corridor25 corridor26 corridor27 corridor28 corridor29 corridor29 ."
-  ". corridor295 wc-w-top2 cab-201 cab-201 chill2-1 chill2-1 cab-205 cab-205 wc-m-top2 active_hall active_hall"
-  "cab-216 corridor210 . . . . . . . . active_hall active_hall"
-  "cab-215 corridor211 . . . . . . . . active_hall active_hall"
-  "cab-214 corridor212 . . . . . . . . gym gym"
-  "cab-213 corridor213 . . . . . . . . gym gym"
-  "cab-212 corridor214 . . . . . . . . gym gym"
-  ". corridor215 wc-w-bot2 cab-210 cab-210 chill2-2 chill2-2 cab-211 cab-211 wc-m-bot2 gym gym"
-  ". corridor216 corridor217 corridor218 corridor219 corridor220 corridor221 corridor222 corridor223 corridor224 corridor224 ."
-  ". exit2-3 cab-209 cab-209 cab-208 cab-208 cab-207 cab-207 cab-206 cab-206 exit2-4 .";
-
-}
-
-.Second_Floor-gym img{
-  width: clamp(40px, 4vw, 70px);
-  height: clamp(40px, 4vw, 70px);
-}
-
-.Second_Floor-active_hall img{
-  width: clamp(40px, 4vw, 70px);
-  height: clamp(40px, 4vw, 70px);
-}
-
-.chill_zone img{
-  width: clamp(40px, 4vw, 70px);
-  height: clamp(40px, 4vw, 70px);
-}
-
-
-
-.First_Floor-Container {
-  display: block;
-  overflow: auto; 
-  position: relative;
-  cursor: grab; 
-  -webkit-overflow-scrolling: touch; 
-}
-
-.First_Floor-Container::-webkit-scrollbar {
-  display: none;
-}
-
-.First_Floor-Content {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(11, 1fr);
-  width: 900px;
-  min-height: 200px;
-  padding: 10px;
-  margin: 0 auto;
+.room, .service-room, .toilet { font-size: clamp(12px, 2.5vw, 18px); }
+.horizontal-object { height: clamp(2rem, 6vw, 3rem); }
+.vertical-object { min-width: 0; }
+.service-room { padding: 4px; }
+.exit img, .toilet img { width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; }
+.recreation-zone img { width: clamp(40px, 4vw, 70px); height: clamp(40px, 4vw, 70px); object-fit: contain; }
+.medical-room img { width: clamp(30px, 4vw, 40px); height: clamp(30px, 4vw, 40px); object-fit: contain; }
+.dining-room img { width: clamp(30px, 4vw, 60px); height: clamp(30px, 4vw, 60px); object-fit: contain; }
+.corridor_left-border { border-left: 1px solid rgb(52, 85, 182); }
+.corridor_right-border { border-right: 1px solid rgb(52, 85, 182); }
+.floor-map { display: flex; justify-content: center; position: relative; }
+.floor-map[data-floor-block="1"] { display: block; overflow: auto; cursor: grab; -webkit-overflow-scrolling: touch; }
+.floor-map[data-floor-block="1"]::-webkit-scrollbar { display: none; }
+.floor-content { display: grid; grid-template-rows: repeat(11, 1fr); margin: 0 auto; }
+.floor-map[data-floor-block="1"] .floor-content {
+  grid-template-columns: repeat(12, 1fr); width: 900px; min-height: 200px; padding: 10px;
   grid-template-areas:
     "exit1-1 assistant-director1 assistant-director1 accounting assistant-director2 conference-room cab-staff_1-1 cab-104 exit1-2 . ."
     "corridor11 corridor13 corridor14 corridor15 corridor16 corridor17 corridor17 corridor18 corridor19 . ."
@@ -624,546 +516,42 @@ footer {
     "corridor116 corridor117 corridor118 corridor119 corridor120 corridor121 corridor122 corridor123 corridor124 . ."
     "exit1-3 cab-109 cab-109 cab-108 cab-107 cab-107 cab-106 cab-106 exit1-4 . .";
 }
-
-.eat-room img{
-  width: clamp(30px, 4vw, 60px);
-  height: clamp(30px, 4vw, 60px);
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
-.hospital img{
-  width: clamp(30px, 4vw, 40px);
-  height: clamp(30px, 4vw, 40px);
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
-.Chill_1-1 img{
-  width: clamp(30px, 4vw, 50px);
-  height: clamp(30px, 4vw, 50px);
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
-.Dressing_room{
-  border-right: 1px solid rgb(52, 85, 182);
-}
-
-.corridor-to-eat{
-  border-top: 1px solid rgb(52, 85, 182);
-}
-
-
-.dressing-room, .eat-room{
-  background-color:#dbeaff;
-  border-right: 1px solid rgb(52, 85, 182);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: rgb(52, 85, 182);
-  font-size: clamp(12px, 2vw, 16px);
-  padding: 5px;
-}
-
-.First_Floor-cabinet{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #dbeaff;
-  outline: 1px solid rgb(52, 85, 182);
-  color: rgb(52, 85, 182);
-  font-size: clamp(12px, 2vw, 16px);
-  padding: 5px;
-}
-
-.fake_corridor1{
-  border-bottom: 1px solid rgb(52, 85, 182) ;
-}
-
-.fake_corridor2{
-  border-top: 1px solid rgb(52, 85, 182);
-}
-
-
-
-/* Верхний ряд */
-.Third_Floor-302 {
-  grid-area: cab-302;
-}
-
-.Third_Floor-303 {
-  grid-area: cab-303;
-}
-
-.Third_Floor-staff {
-  grid-area: cab-staff;
-}
-
-.Third_Floor-304 {
-  grid-area: cab-304;
-}
-
-.Third_Floor-wc-w-top {
-  grid-area: wc-w-top3;
-}
-
-.Third_Floor-301 {
-  grid-area: cab-301;
-}
-
-.Third_Floor-300 {
-  grid-area: cab-300;
-}
-
-.Third_Floor-305 {
-  grid-area: cab-305;
-}
-
-.Third_Floor-wc-m-top {
-  grid-area: wc-m-top3;
-}
-
-/* Вертикальные кабинеты (R4-R8) */
-.Third_Floor-316 {
-  grid-area: cab-316;
-}
-.Third_Floor-315 {
-  grid-area: cab-315;
-}
-.Third_Floor-314 {
-  grid-area: cab-314;
-}
-.Third_Floor-313 {
-  grid-area: cab-313;
-}
-.Third_Floor-312 {
-  grid-area: cab-312;
-}
-
-.Third_Floor-318 {
-  grid-area: cab-318;
-}
-.Third_Floor-320 {
-  grid-area: cab-320;
-}
-.Third_Floor-319 {
-  grid-area: cab-319;
-}
-
-.Third_Floor-wc-w-bot {
-  grid-area: wc-w-bot3;
-}
-
-.Third_Floor-310 {
-  grid-area: cab-310;
-}
-
-.Third_Floor-317 {
-  grid-area: cab-317;
-}
-
-.Third_Floor-323 {
-  grid-area: cab-323;
-}
-
-.Third_Floor-311 {
-  grid-area: cab-311;
-}
-
-.Third_Floor-322 {
-  grid-area: cab-322;
-}
-
-.Third_Floor-wc-m-bot {
-  grid-area: wc-m-bot3;
-}
-
-.Third_Floor-309 {
-  grid-area: cab-309;
-}
-
-.Third_Floor-308 {
-  grid-area: cab-308;
-}
-
-.Third_Floor-307 {
-  grid-area: cab-307;
-}
-
-.Third_Floor-306 {
-  grid-area: cab-306;
-}
-
-.Third_Floor-exit3-1 {
-  grid-area: exit3-1;
-}
-
-.Third_Floor-exit3-2 {
-  grid-area: exit3-2;
-}
-.Third_Floor-exit3-3 {
-  grid-area: exit3-3;
-}
-.Third_Floor-exit3-4 {
-  grid-area: exit3-4;
-}
-
-.corridor31 {
-  grid-area: corridor31;
-}
-.corridor32 {
-  grid-area: corridor32;
-}
-.corridor33 {
-  grid-area: corridor33;
-}
-.corridor34 {
-  grid-area: corridor34;
-}
-.corridor35 {
-  grid-area: corridor35;
-}
-.corridor36 {
-  grid-area: corridor36;
-}
-.corridor37 {
-  grid-area: corridor37;
-}
-.corridor38 {
-  grid-area: corridor38;
-}
-.corridor39 {
-  grid-area: corridor39;
-}
-.corridor395 {
-  grid-area: corridor395;
-}
-.corridor310 {
-  grid-area: corridor310;
-}
-.corridor311 {
-  grid-area: corridor311;
-}
-.corridor312 {
-  grid-area: corridor312;
-}
-.corridor313 {
-  grid-area: corridor313;
-}
-.corridor314 {
-  grid-area: corridor314;
-}
-.corridor315 {
-  grid-area: corridor315;
-}
-.corridor316 {
-  grid-area: corridor316;
-}
-.corridor317 {
-  grid-area: corridor317;
-}
-.corridor318 {
-  grid-area: corridor318;
-}
-.corridor319 {
-  grid-area: corridor319;
-}
-.corridor320 {
-  grid-area: corridor320;
-}
-.corridor321 {
-  grid-area: corridor321;
-}
-.corridor322 {
-  grid-area: corridor322;
-}
-.corridor323 {
-  grid-area: corridor323;
-}
-.corridor324 {
-  grid-area: corridor324;
-}
-
-
-/* Верхний ряд */
-.Second_Floor-202 {
-  grid-area: cab-202;
-}
-
-.Second_Floor-203 {
-  grid-area: cab-203;
-}
-
-.Second_Floor-staff {
-  grid-area: cab-staff;
-}
-
-.Second_Floor-204 {
-  grid-area: cab-204;
-}
-
-.Second_Floor-wc-w-top {
-  grid-area: wc-w-top2;
-}
-
-.Second_Floor-201 {
-  grid-area: cab-201;
-}
-
-.Chill_2-1 {
-  grid-area: chill2-1;
-}
-
-.Second_Floor-205 {
-  grid-area: cab-205;
-}
-
-.Second_Floor-wc-m-top {
-  grid-area: wc-m-top2;
-}
-
-.Second_Floor-216 {
-  grid-area: cab-216;
-}
-.Second_Floor-215 {
-  grid-area: cab-215;
-}
-.Second_Floor-214 {
-  grid-area: cab-214;
-}
-.Second_Floor-213 {
-  grid-area: cab-213;
-}
-.Second_Floor-212 {
-  grid-area: cab-212;
-}
-
-.Second_Floor-active_hall{
-    grid-area: active_hall;
-}
-
-.Second_Floor-gym{
-    grid-area: gym;
-}
-
-.Second_Floor-wc-w-bot {
-  grid-area: wc-w-bot2;
-}
-
-.Second_Floor-210 {
-  grid-area: cab-210;
-}
-
-.Second_Floor-217 {
-  grid-area: cab-217;
-}
-
-.Second_Floor-223 {
-  grid-area: cab-223;
-}
-
-.Second_Floor-211 {
-  grid-area: cab-211;
-}
-
-.Chill_2-2 {
-  grid-area: chill2-2;
-}
-
-.Second_Floor-wc-m-bot {
-  grid-area: wc-m-bot2;
-}
-
-.Second_Floor-209 {
-  grid-area: cab-209;
-}
-
-.Second_Floor-208 {
-  grid-area: cab-208;
-}
-
-.Second_Floor-207 {
-  grid-area: cab-207;
-}
-
-.Second_Floor-206 {
-  grid-area: cab-206;
-}
-
-.Second_Floor-exit2-1 {
-  grid-area: exit2-1;
-}
-
-.Second_Floor-exit2-2 {
-  grid-area: exit2-2;
-}
-.Second_Floor-exit2-3 {
-  grid-area: exit2-3;
-}
-.Second_Floor-exit2-4 {
-  grid-area: exit2-4;
-}
-
-/* Коридоры */
-.corridor21 {
-  grid-area: corridor21;
-}
-.corridor22 {
-  grid-area: corridor22;
-}
-.corridor23 {
-  grid-area: corridor23;
-}
-.corridor24 {
-  grid-area: corridor24;
-}
-.corridor25 {
-  grid-area: corridor25;
-}
-.corridor26 {
-  grid-area: corridor26;
-}
-.corridor27 {
-  grid-area: corridor27;
-}
-.corridor28 {
-  grid-area: corridor28;
-}
-.corridor29 {
-  grid-area: corridor29;
-}
-.corridor295 {
-  grid-area: corridor295;
-}
-.corridor210 {
-  grid-area: corridor210;
-}
-.corridor211 {
-  grid-area: corridor211;
-}
-.corridor212 {
-  grid-area: corridor212;
-}
-.corridor213 {
-  grid-area: corridor213;
-}
-.corridor214 {
-  grid-area: corridor214;
-}
-.corridor215 {
-  grid-area: corridor215;
-}
-.corridor216 {
-  grid-area: corridor216;
-}
-.corridor217 {
-  grid-area: corridor217;
-}
-.corridor218 {
-  grid-area: corridor218;
-}
-.corridor219 {
-  grid-area: corridor219;
-}
-.corridor220 {
-  grid-area: corridor220;
-}
-.corridor221 {
-  grid-area: corridor221;
-}
-.corridor222 {
-  grid-area: corridor222;
-}
-.corridor223 {
-  grid-area: corridor223;
-}
-.corridor224 {
-  grid-area: corridor224;
-}
-
-
-/* Верхний ряд */
-.First_Floor-exit1-1 { grid-area: exit1-1; }
-.First_Floor-assistant-director1 { grid-area: assistant-director1; }
-.First_Floor-accounting { grid-area: accounting; }
-.First_floor-assistant-director2{ grid-area: assistant-director2;}
-.First_Floor-conference-room{ grid-area: conference-room;}
-.First_Floor-staff_1-1 { grid-area: cab-staff_1-1; }
-.First_Floor-104 { grid-area: cab-104; }
-.First_Floor-exit1-2 { grid-area: exit1-2; }
-
-/* Верхний коридор */
-.corridor11 { grid-area: corridor11; }
-.corridor12 { grid-area: corridor12; }
-.corridor13 { grid-area: corridor13; }
-.corridor14 { grid-area: corridor14; }
-.corridor15 { grid-area: corridor15; }
-.corridor16 { grid-area: corridor16; }
-.corridor17 { grid-area: corridor17; }
-.corridor18 { grid-area: corridor18; }
-.corridor19 { grid-area: corridor19; }
-
-/* Левая вертикаль и верхние помещения */
-.First_Floor-staff_1-2{ grid-area: cab-staff_1-2;}
-.First_Floor-wc-w-top1 { grid-area: wc-w-top1; }
-.First_Floor-chancellery{ grid-area: chancellery;}
-.Chill_1-1{grid-area: Chill_1-1;}
-.First_Floor-105 { grid-area: cab-105; }
-.First_Floor-wc-m-top1 { grid-area: wc-m-top1; }
-.First_Floor-118 { grid-area: cab-118; }
-.First_Floor-120 { grid-area: cab-120; }
-.First_Floor-119 { grid-area: cab-119; }
-
-
-
-.corridor110 { grid-area: corridor110; }
-.fake_corridor1{ grid-area: fake_corridor1;}
-.corridor111 { grid-area: corridor111; }
-.dressing-room{ grid-area: dressing-room;}
-.eat-room{ grid-area: eat-room;}
-.corridor112 { grid-area: corridor112; }
-.corridor113 { grid-area: corridor113; }
-.corridor114 { grid-area: corridor114; }
-.corridor115 { grid-area: corridor115; }
-.corridor-to-eat{ grid-area: corridor-to-eat;}
-
-
-
-/* Нижний ряд */
-.First_Floor-wc-w-bot1 { grid-area: wc-w-bot1; }
-.First_Floor-110 { grid-area: cab-110; }
-.First_Floor-stimul { grid-area: cab-117; }
-.First_Floor-111 { grid-area: cab-111; }
-.First_Floor-122 { grid-area: cab-122; }
-.First_Floor-wc-m-bot1 { grid-area: wc-m-bot1; }
-.corridor1165{ grid-area: corridor1165;}
-.fake_corridor2{ grid-area: fake_corridor2;}
-
-/* Нижний коридор */
-.First_Floor-hospital { grid-area: hospital; }
-.corridor116 { grid-area: corridor116; }
-.corridor117 { grid-area: corridor117; }
-.corridor118 { grid-area: corridor118; }
-.corridor119 { grid-area: corridor119; }
-.corridor120 { grid-area: corridor120; }
-.corridor121 { grid-area: corridor121; }
-.corridor122 { grid-area: corridor122; }
-.corridor123 { grid-area: corridor123; }
-.corridor124 { grid-area: corridor124; }
-
-/* Нижняя линия с выходами */
-.First_Floor-exit1-3 { grid-area: exit1-3; }
-.First_Floor-109 { grid-area: cab-109; }
-.First_Floor-108 { grid-area: cab-108; }
-.First_Floor-107 { grid-area: cab-107; }
-.First_Floor-106 { grid-area: cab-106; }
-.First_Floor-exit1-4 { grid-area: exit1-4; }
-
-.hidden {
+.floor-map[data-floor-block="2"] .floor-content {
+  grid-template-columns: repeat(12, 1fr); width: 100%; max-width: 800px;
+  grid-template-areas:
+    ". exit2-1 cab-202 cab-202 cab-202 cab-203 cab-203 cab-203 cab-staff cab-204 exit2-2 ."
+    ". corridor21 corridor22 corridor23 corridor24 corridor25 corridor26 corridor27 corridor28 corridor29 corridor29 ."
+    ". corridor295 wc-w-top2 cab-201 cab-201 chill2-1 chill2-1 cab-205 cab-205 wc-m-top2 active_hall active_hall"
+    "cab-216 corridor210 . . . . . . . . active_hall active_hall"
+    "cab-215 corridor211 . . . . . . . . active_hall active_hall"
+    "cab-214 corridor212 . . . . . . . . gym gym"
+    "cab-213 corridor213 . . . . . . . . gym gym"
+    "cab-212 corridor214 . . . . . . . . gym gym"
+    ". corridor215 wc-w-bot2 cab-210 cab-210 chill2-2 chill2-2 cab-211 cab-211 wc-m-bot2 gym gym"
+    ". corridor216 corridor217 corridor218 corridor219 corridor220 corridor221 corridor222 corridor223 corridor224 corridor224 ."
+    ". exit2-3 cab-209 cab-209 cab-208 cab-208 cab-207 cab-207 cab-206 cab-206 exit2-4 .";
+}
+.floor-map[data-floor-block="3"] .floor-content {
+  grid-template-columns: repeat(10, 1fr); width: 100%; max-width: 800px;
+  grid-template-areas:
+    ". exit3-1 cab-302 cab-302 cab-302 cab-303 cab-303 cab-staff cab-304 exit3-2"
+    ". corridor31 corridor32 corridor33 corridor34 corridor35 corridor36 corridor37 corridor38 corridor39"
+    ". corridor395 wc-w-top3 cab-301 cab-300 cab-305 cab-305 cab-305 wc-m-top3 cab-318"
+    "cab-316 corridor310 . . . . . . . cab-318"
+    "cab-315 corridor311 . . . . . . . cab-320"
+    "cab-314 corridor312 . . . . . . . cab-320"
+    "cab-313 corridor313 . . . . . . . cab-319"
+    "cab-312 corridor314 . . . . . . . cab-319"
+    ". corridor315 wc-w-bot3 cab-310 cab-317 cab-323 cab-311 cab-322 wc-m-bot3 cab-319"
+    ". corridor316 corridor317 corridor318 corridor319 corridor320 corridor321 corridor322 corridor323 corridor324"
+    ". exit3-3 cab-309 cab-308 cab-308 cab-307 cab-307 cab-306 cab-306 exit3-4";
+}
+.dressing-room { border-right: 1px solid rgb(52, 85, 182); }
+.dining-room { border-right: 1px solid rgb(52, 85, 182); font-size: clamp(12px, 2vw, 16px); }
+.fake_corridor1 { border-bottom: 1px solid rgb(52, 85, 182); }
+.fake_corridor2, .corridor-to-eat { border-top: 1px solid rgb(52, 85, 182); }
+
+.hidden, .floor-map.hidden {
   display: none;
 }
 
@@ -1399,7 +787,7 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .First_Floor-Content {
+  .floor-map[data-floor-block="1"] .floor-content {
   width: 700px;
   }
 }
@@ -1433,9 +821,7 @@ footer {
 }
 
 @media (max-width: 750px) {
-    .First_Floor-Container, 
-    .Second_Floor-Container, 
-    .Third_Floor-Container {
+    .floor-map {
         overflow: hidden !important; 
         touch-action: none; 
         position: relative;
@@ -1488,4 +874,14 @@ footer {
   padding-top: 8px;
   padding-bottom: 12px;
 }
+}
+
+
+/* На широком экране ставим переключатель рядом с центрированной картой. */
+@media (min-width: 1025px) {
+  .floor-navigation {
+    left: calc(50% - 470px);
+    transform: none;
+    width: 3rem;
+  }
 }
