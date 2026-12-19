@@ -242,6 +242,7 @@ svg * {
   --color-header-bg: #fafafa;
   --color-footer-bg: #243647;
   --color-footer-text: #b3afaf;
+  --color-floor-idle: #64748b;
   --color-room: #dbeaff;
   --color-corridor: #fafafa;
   --color-search-bg: #fafafa;
@@ -280,6 +281,7 @@ html[data-theme="dark"] {
   --color-header-bg: #202a35;
   --color-footer-bg: #10161d;
   --color-footer-text: #c2ccd8;
+  --color-floor-idle: #526b87;
   --color-room: #293b50;
   --color-corridor: #202a35;
   --color-search-bg: #202a35;
@@ -568,7 +570,7 @@ main {
   width: 3rem;
   height: fit-content;
   background: var(--color-background);
-  color: #a0a4ad;
+  color: #ffffff;
   padding: 0.1428571429rem;
   display: flex;
   flex-direction: column;
@@ -586,7 +588,8 @@ main {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  color: var(--color-dark);
+  color: #ffffff;
+  background-color: var(--color-floor-idle);
   font-size: 1.4rem;
   line-height: 1.4rem;
   font-weight: 500;
@@ -726,7 +729,8 @@ footer {
 }
 
 .floor-btn.active {
-  background:  #dbeaff;
+  color: #ffffff;
+  background: var(--color-accent);
 }
 
 
@@ -835,6 +839,12 @@ footer {
     order: 2;
   }
 
+  .theme-toggle {
+    order: 2;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
   .header_menu-start {
     order: 1;
   }
@@ -847,6 +857,8 @@ footer {
     margin-left: auto;
     margin-right: 14px;
   }
+
+  .header-end { display: none; }
 
   .header-content {
     margin-top: 8px;
@@ -1088,5 +1100,10 @@ html[data-theme="dark"] .theme-toggle::before { content: "☼"; font-size: 21px;
 .floor-btn { border: 0; }
 .footer_text { color: var(--color-footer-text); }
 .footer_links-title h3 { color: var(--color-text-on-dark); }
-@media (max-width: 666px) { .theme-toggle { margin-left: 4px; } }
+@media (max-width: 666px) { .theme-toggle { margin-left: auto; } }
 @media (prefers-reduced-motion: reduce) { body, button, input, .contact_card, .write-me, .room-search__control, .search-results, .search-result, .floor-btn, .floor-buttons, .map-object, .header_menu-nav, header, footer, .header-end { transition: none; } }
+
+/* Mobile header spacing and floor selector contrast */
+.floor-btn { color: #fff; background-color: var(--color-floor-idle); }
+.floor-btn.active { color: #fff; background-color: var(--color-accent); }
+@media (max-width: 666px) { .theme-toggle { order: 2; margin-left: auto; margin-right: 0; } .burger-menu { order: 3; } .header-end { display: none; } }
